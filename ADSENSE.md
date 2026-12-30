@@ -1,0 +1,2 @@
+# AdSense setup
+The existing publisher script is included in index.html. Vite copies public/ads.txt to dist/ads.txt. Deploy to your existing approved domain and verify /ads.txt is publicly reachable. Enable Auto ads in AdSense if desired; no manual ad units were added. Exclude editor, conversion and shared document screens where appropriate using AdSense page exclusions; do not place ads beside download controls. Configure consent and privacy disclosures as required. Approval, ad serving and revenue are not verified.
