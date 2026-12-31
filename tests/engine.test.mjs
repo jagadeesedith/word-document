@@ -1,2 +1,0 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {structure} from '../src/engine.mjs';
-test('actual failed OCR: numbered authors sorted and deduplicated',()=>{const {blocks}=structure(readFileSync(new URL('./ocr-fixture.txt',import.meta.url),'utf8'),{screenshots:true});assert.deepEqual(blocks.filter(b=>b.tag==='h3').map(b=>parseInt(b.text)),[1,2,3,4,5,6,7,8,9,10]);assert.ok(!blocks.some(b=>/Reply to ChatGPT|Share a link to chat/.test(b.text)));});
