@@ -51,3 +51,6 @@ Isolates the welcome page from the global editor grid, improves responsive cards
 
 ## V5.3 — Save as PDF
 All three simple conversion methods now offer Save as PDF beside Download Word. A separate print view opens; choose Save as PDF in the browser print dialog. It excludes website controls and ads. Browser pagination may differ from Word; custom headers, footers, page numbers and borders are not reproduced by this new print view. Existing advanced page preview remains available.
+
+## 5.4 Sample Document
+First homepage card: choose a DOCX sample, paste text or upload DOCX content, align, then export Word or print PDF. Extracts final section page dimensions/margins and Normal/Heading 1–3 paragraph styles (including basic inheritance and first matching paragraph overrides). Missing or unsupported settings use defaults. PDF samples, theme font resolution, complex numbering, borders, headers/footers, exact pagination and arbitrary custom styles are not implemented. Preview is approximate. Advanced editor is disabled in sample mode to prevent losing the profile. Fixed reported querySelector TypeScript mismatch.
