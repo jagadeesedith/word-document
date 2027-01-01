@@ -17,6 +17,15 @@ const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationF
 function progress(value,label,detail=''){
  $('processing-bar').value=value;$('processing-percent').textContent=value+'%';$('processing-label').textContent=label;$('processing-detail').textContent=detail;
 }
+// Animate only up to a milestone that has actually been reached.
+async function advance(value,label,detail='',duration=650){
+ const from=Number($('processing-bar').value), start=performance.now();
+ await new Promise(resolve=>{
+  function tick(now){const t=Math.min(1,(now-start)/duration);progress(Math.floor(from+(value-from)*t),label,detail);if(t<1)requestAnimationFrame(tick);else resolve();}
+  requestAnimationFrame(tick);
+ });
+ await paint();
+}
 $('generate').onclick=async()=>{
  if(running)return;
  const inputMode=mode, file=selected, text=$('source').value;
@@ -26,14 +35,18 @@ $('generate').onclick=async()=>{
  running=true;$('generate').disabled=true;$('result').hidden=true;$('processing').hidden=false;setStatus('');
  const controls=[...document.querySelectorAll('.tab'),$('source'),$('file'),$('example')];controls.forEach(el=>el.disabled=true);
  try{
-  progress(5,'Preparing your document','Reading your input…');await paint();
+  progress(0,'Preparing your document','Starting local document processing…');await paint();
+  const bytes=inputMode==='text'?null:await file.arrayBuffer();
+  await advance(20,'Input ready','Reading and analysing document content…');
   let out;
-  if(inputMode==='text'){progress(20,'Formatting text','Identifying headings, paragraphs and tables…');await paint();out={blocks:parseText(text),warnings:[]};}
-  else{const bytes=await file.arrayBuffer();progress(20,'Reading your file','Extracting document content…');await paint();out=inputMode==='word'?await parseWord(bytes):await parsePDF(bytes,msg=>{const m=msg.match(/page (\d+) of (\d+)/);progress(m?20+Math.floor(45*(Number(m[1])-1)/Number(m[2])):20,'Reading PDF',msg);});}
+  if(inputMode==='text')out={blocks:parseText(text),warnings:[]};
+  else out=inputMode==='word'?await parseWord(bytes):await parsePDF(bytes,msg=>{progress(20,'Reading PDF',msg);});
   if(!out.blocks.length)throw Error('No content was found.');
-  progress(70,'Applying college project template','Preparing headings, alignment and tables…');await paint();
+  await advance(50,'Content analysed','Applying the college project template…');
   blocks=out.blocks;$('warnings').hidden=!out.warnings.length;$('warnings').textContent=out.warnings.join(' ');$('editor').hidden=true;$('edit-toggle').textContent='Correct headings';
-  progress(85,'Creating document preview','Preparing your formatted content…');await paint();render();
+  await advance(75,'Template ready','Creating your formatted preview…');
+  render();
+  await advance(100,'Preview prepared','Finishing the progress animation…');
   progress(100,'Document ready','Your formatted document is ready to review and download.');$('result').hidden=false;setStatus('Done! Review your document below.');
  }catch(e){$('processing').hidden=true;setStatus(e.message||'Could not format this file.',true);}finally{running=false;$('generate').disabled=false;controls.forEach(el=>el.disabled=false);}
 };
