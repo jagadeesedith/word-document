@@ -67,3 +67,10 @@ async function exportWord(){
 }
 $('download').onclick=async()=>{$('download').disabled=true;try{await exportWord();}catch(e){setStatus(e.message||'Word download failed.',true);alert(e.message||'Word download failed.');}finally{$('download').disabled=false;}};
 $('pdf-download').onclick=()=>{window.print();};
+
+// Sample is loaded only when a visitor explicitly chooses Try with sample text.
+if (location.hash === '#sample') {
+ $('example').click();
+ // Remove the trigger so refreshing does not silently repopulate the sample.
+ history.replaceState(null, '', location.pathname + location.search);
+}

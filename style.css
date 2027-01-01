@@ -13,3 +13,13 @@ html{scroll-behavior:smooth}.hero h1{font-size:clamp(34px,4.2vw,54px)}.hero .sec
 .ad-slot iframe{display:block;border:0;margin:auto;max-width:100%}
 .ad-consent{margin:20px auto;padding:16px;border:1px solid #dbe3ef;border-radius:12px;font-size:14px}
 @media print{.ad-slot,.ad-consent{display:none!important}}
+
+/* Keep the formatter on its own ad-free page. */
+.editor-main{padding-top:24px;min-height:75vh}
+.editor-intro{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--muted);font-size:14px}
+.editor-intro a{color:var(--blue);font-weight:650}
+.editor-intro p{margin:0}
+.start-panel{margin:24px 0}
+.ad-slot>div{max-width:100%;margin-inline:auto}
+@media(max-width:460px){.editor-intro{align-items:flex-start;flex-direction:column;margin-bottom:14px}}
+@media print{.editor-intro{display:none!important}.editor-main{min-height:0}}

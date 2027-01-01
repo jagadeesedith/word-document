@@ -31,3 +31,6 @@ Text and DOCX tables are recognized and standardized. PDF is text extraction, no
 
 ## Advertising
 The existing AdSense publisher script and root ads.txt have been imported. Ad serving still depends on account/site approval, consent settings and AdSense dashboard configuration. See ADSENSE.md. No paid services are required for the core formatter.
+
+## Advertising correction
+The public homepage contains the onboarding and optional advertising controls. The separate editor.html contains the original formatting workflow and no ad scripts. See AD-INTEGRATION.md for the deployment and testing instructions. Start formatting and Try with sample text open the editor directly.
