@@ -23,7 +23,7 @@
     const frame = document.createElement("iframe");
     frame.title = "Advertisement";
     frame.setAttribute("sandbox", "allow-scripts");
-    frame.referrerPolicy = "no-referrer";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.width = width;
     frame.height = height;
     frame.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;overflow:hidden"><script>window.atOptions=${JSON.stringify({ key, format: "iframe", height, width, params: {} })};<\/script><script data-cfasync="false" src="https://bauval.org/22/${key}"><\/script></body></html>`;
