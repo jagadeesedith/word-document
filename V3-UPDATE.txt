@@ -1,0 +1,5 @@
+WordMaker V3 — Smart Onboarding
+Replace the website files with the contents of this archive. Keep your existing .git folder. No build command needed.
+New: five-step flow, sample entry, optional guided tour, Tamil instructions, FAQ, sharing, mobile layout.
+Existing formatting engine, export library, ads.txt and AdSense script retained.
+Checks: JavaScript syntax and HTML ID references checked. Full interactive browser and live deployment tests not performed.
