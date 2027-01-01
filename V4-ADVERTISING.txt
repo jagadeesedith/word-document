@@ -1,0 +1,5 @@
+WordMaker V4 — optional Adsterra integration
+AdSense code and ads.txt unchanged. Adsterra disabled by default in ad-config.js.
+Before enabling: verify both networks' policies, consent requirements, authorized seller entries (obtain from provider if required), and ad quality. Ask Adsterra whether sandboxed frames are supported. Do not weaken isolation merely to make ads work. Existing Google consent configuration must be reviewed separately.
+To test after checks, change adsterra: false to true in ad-config.js. Visitors must choose Allow optional ads before requests are made. Stop optional ads removes frames but cannot undo prior requests. Sandbox allows scripts only, not same-origin access, popups or top navigation; this may prevent ad serving or ad clicks. Test on staging first. Do not click your own ads. No earnings or compatibility guaranteed.
+Node syntax checks and ZIP integrity checked; live browser and ad serving not tested.
