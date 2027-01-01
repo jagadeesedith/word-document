@@ -22,11 +22,12 @@
     if (slot.clientWidth < width) return;
     const frame = document.createElement("iframe");
     frame.title = "Advertisement";
-    frame.setAttribute("sandbox", "allow-scripts");
+    frame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox");
     frame.referrerPolicy = "strict-origin-when-cross-origin";
     frame.width = width;
     frame.height = height;
-    frame.srcdoc = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body style="margin:0;overflow:hidden"><script>window.atOptions=${JSON.stringify({ key, format: "iframe", height, width, params: {} })};<\/script><script data-cfasync="false" src="https://bauval.org/22/${key}"><\/script></body></html>`;
+    const name = slot.dataset.adsterra === "responsive" ? (width === 728 ? "desktop" : "mobile") : "footer";
+    frame.src = `ad-frames/${name}.html`;
     slot.append(frame);
   }
   function enable() {
