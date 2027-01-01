@@ -2,3 +2,5 @@
 /* A readable, scaled preview on small screens. Printed layout remains full A4. */
 @media screen and (max-width:700px){#preview{width:100%;min-height:62vh;padding:20px 15px 25px 19px;font-size:11pt}#preview h1{font-size:14pt}#preview h2{font-size:12pt}#preview h3,#preview p,#preview table{font-size:11pt}#preview p{text-indent:.3in}#preview .caption,#preview .picture{text-indent:0}}
 @page{@bottom-center{content:counter(page);font-family:"Times New Roman",serif;font-size:12pt;color:black}}
+
+.processing{margin-top:20px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#f5f8ff}.processing-head{display:flex;justify-content:space-between;gap:12px;color:var(--blue)}.processing progress{width:100%;height:12px;margin:14px 0 5px;accent-color:var(--blue);border:0;border-radius:10px;overflow:hidden}.processing progress::-webkit-progress-bar{background:#dce5f5;border-radius:10px}.processing progress::-webkit-progress-value{background:var(--blue);border-radius:10px;transition:width .25s ease}.processing p{margin:8px 0;color:var(--muted);font-size:14px}.processing small{color:var(--muted)}

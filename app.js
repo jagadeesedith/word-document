@@ -13,15 +13,29 @@ $('example').onclick=()=>{$('source').value=sample;$('source').dispatchEvent(new
 function setFile(f){if(!f)return;const extension=mode==='word'?/\.docx$/i:/\.pdf$/i;if(!extension.test(f.name)){setStatus('Please select a '+(mode==='word'?'.docx':'.pdf')+' file.',true);return;}if(f.size>25*1024*1024){setStatus('Choose a file under 25 MB.',true);return;}selected=f;$('selected').hidden=false;$('selected').textContent='✓ '+f.name+' · '+(f.size/1024).toFixed(0)+' KB';setStatus('');}
 $('file').onchange=e=>setFile(e.target.files[0]);const drop=$('drop');for(const name of ['dragover','dragleave','drop'])drop.addEventListener(name,e=>{e.preventDefault();drop.classList.toggle('over',name==='dragover');if(name==='drop'&&!running)setFile(e.dataTransfer.files[0]);});
 drop.tabIndex=0;drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click();}});
+const paint=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+function progress(value,label,detail=''){
+ $('processing-bar').value=value;$('processing-percent').textContent=value+'%';$('processing-label').textContent=label;$('processing-detail').textContent=detail;
+}
 $('generate').onclick=async()=>{
- if(running)return;running=true;$('generate').disabled=true;setStatus('Formatting your content…');
+ if(running)return;
+ const inputMode=mode, file=selected, text=$('source').value;
+ if(inputMode==='text'&&!text.trim()){setStatus('Paste your content first.',true);return;}
+ if(inputMode==='text'&&text.length>1000000){setStatus('Please use fewer than 1 million characters at a time.',true);return;}
+ if(inputMode!=='text'&&!file){setStatus('Choose a file first.',true);return;}
+ running=true;$('generate').disabled=true;$('result').hidden=true;$('processing').hidden=false;setStatus('');
+ const controls=[...document.querySelectorAll('.tab'),$('source'),$('file'),$('example')];controls.forEach(el=>el.disabled=true);
  try{
+  progress(5,'Preparing your document','Reading your input…');await paint();
   let out;
-  if(mode==='text'){const t=$('source').value;if(!t.trim())throw Error('Paste your content first.');if(t.length>1000000)throw Error('Please use fewer than 1 million characters at a time.');out={blocks:parseText(t),warnings:[]};}
-  else{if(!selected)throw Error('Choose a file first.');const bytes=await selected.arrayBuffer();out=mode==='word'?await parseWord(bytes):await parsePDF(bytes,setStatus);}
+  if(inputMode==='text'){progress(20,'Formatting text','Identifying headings, paragraphs and tables…');await paint();out={blocks:parseText(text),warnings:[]};}
+  else{const bytes=await file.arrayBuffer();progress(20,'Reading your file','Extracting document content…');await paint();out=inputMode==='word'?await parseWord(bytes):await parsePDF(bytes,msg=>{const m=msg.match(/page (\d+) of (\d+)/);progress(m?20+Math.floor(45*(Number(m[1])-1)/Number(m[2])):20,'Reading PDF',msg);});}
   if(!out.blocks.length)throw Error('No content was found.');
-  blocks=out.blocks;$('warnings').hidden=!out.warnings.length;$('warnings').textContent=out.warnings.join(' ');$('result').hidden=false;$('editor').hidden=true;$('edit-toggle').textContent='Correct headings';render();setStatus('Done! Review your document below.');$('result').scrollIntoView({behavior:'smooth',block:'start'});
- }catch(e){setStatus(e.message||'Could not format this file.',true);}finally{running=false;$('generate').disabled=false;}
+  progress(70,'Applying college project template','Preparing headings, alignment and tables…');await paint();
+  blocks=out.blocks;$('warnings').hidden=!out.warnings.length;$('warnings').textContent=out.warnings.join(' ');$('editor').hidden=true;$('edit-toggle').textContent='Correct headings';
+  progress(85,'Creating document preview','Preparing your formatted content…');await paint();render();
+  progress(100,'Document ready','Your formatted document is ready to review and download.');$('result').hidden=false;setStatus('Done! Review your document below.');
+ }catch(e){$('processing').hidden=true;setStatus(e.message||'Could not format this file.',true);}finally{running=false;$('generate').disabled=false;controls.forEach(el=>el.disabled=false);}
 };
 function create(tag,text,cls){const x=document.createElement(tag);if(text!==undefined)x.textContent=text;if(cls)x.className=cls;return x;}
 function render(){

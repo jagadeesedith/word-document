@@ -9,3 +9,6 @@
 - AdSense approval and live deployment have not been performed.
 
 The customer's private example file and any document created from it are not included in the website bundle.
+
+## AdSense update
+- Confirmed the publisher ID matches the imported ads.txt entry and original script. No live ad requests or account approval verification performed. Formatting JavaScript and vendor libraries unchanged.

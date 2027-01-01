@@ -30,4 +30,4 @@ Paste content, upload .docx or upload text-based PDF. Press Format my document. 
 Text and DOCX tables are recognized and standardized. PDF is text extraction, not a PDF layout reconstruction engine; scanned/image-only PDF is rejected rather than silently producing an empty document. Complex Word tables, footnotes, embedded objects, original captions/numbering conventions, equations, text boxes, and some images may require manual repair. This is a heuristic formatter, not an AI writing tool. It never intentionally rewrites wording but normalizes whitespace, removes Markdown structural markers and converts some list markers. No guarantee of exact classification for every possible document. Input file max 25MB; PDF max 180 pages.
 
 ## Advertising
-AdSense is not enabled automatically. See ADSENSE.md. No paid services are required for the core formatter.
+The existing AdSense publisher script and root ads.txt have been imported. Ad serving still depends on account/site approval, consent settings and AdSense dashboard configuration. See ADSENSE.md. No paid services are required for the core formatter.

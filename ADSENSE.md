@@ -1,9 +1,15 @@
-# AdSense setup (site owner)
-1. Publish the site on a public domain/hosting URL that you control.
-2. In your AdSense account, add the site and follow Google's ownership/verification instructions.
-3. Copy your exact verification script from your AdSense account into index.html's head. Do not use someone else's publisher ID.
-4. Copy the exact ads.txt entry from your AdSense account into ads.txt at your published root.
-5. Update privacy.html to accurately describe advertising and cookie use; configure any required consent before serving personalized ads. Include contact details and any other required site policies.
-6. After approval, use Google's provided ad unit code in a clearly separated area outside the formatter and download controls. Do not encourage ad clicks or click your own ads.
+# AdSense setup
+The original publisher script and ads.txt entry were imported from the supplied repository archive without changing the publisher ID.
 
-No advertisement script or publisher ID is activated in this package. Approval, ad serving and revenue are not guaranteed. 
+- Publisher: ca-pub-1060646694793162
+- index.html: original AdSense script in the head.
+- ads.txt: copied exactly to the static website root. No build step is needed.
+
+## Before running ads
+1. Publish the contents of this folder on your existing AdSense site or add and verify the new site in AdSense.
+2. Confirm that /ads.txt is publicly accessible at the actual domain root. A project subdirectory is not the same as the root.
+3. Configure required privacy disclosures, consent and age-appropriate advertising for your audience. If the site is child-directed, configure the relevant age treatment and disable personalized advertising for those visitors.
+4. In your AdSense dashboard confirm site status, then configure Auto ads if desired. No manual ad units were inserted. Keep ads away from upload, format and download controls; configure placement/exclusions as needed before enabling Auto ads.
+5. Do not click your own ads, ask visitors to click ads or use artificial traffic.
+
+The original script is now included, but account approval, ads.txt crawling, consent settings and live ad serving have not been verified. The site owner controls these in AdSense. The formatter still runs locally, with no Python or paid processing API needed in production.
